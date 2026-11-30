@@ -1,4 +1,4 @@
-const CACHE = 'miapp-v3';
+const CACHE = 'miapp-v4';
 
 // Lista de archivos a guardar para uso offline
 const ARCHIVOS = [
