@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#090b0e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Meta Vault" />
+  <link id="dynamicManifest" rel="manifest" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" />
+  <title>Meta Vault — Rastreador de Ahorro Pro</title>
+  <style>
+    :root {
+      --bg-main: #090b0e;
+      --bg-card: #12161c;
+      --bg-card-elevated: #191f28;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-green: #22c55e;
+      --accent-green-dark: #107c10;
+      --accent-green-glow: rgba(34, 197, 94, 0.22);
+      --accent-red: #ef4444;
+      --accent-red-glow: rgba(239, 68, 68, 0.2);
+      --accent-blue: #38bdf8;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 124, 16, 0.14), transparent 38%),
+        radial-gradient(circle at 85% 85%, rgba(56, 189, 248, 0.08), transparent 40%);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent-green), var(--accent-green-dark));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: #052e16;
+      box-shadow: 0 8px 20px var(--accent-green-glow);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-card-elevated);
+      color: var(--text-primary);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-install {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn-install:hover {
+      background: rgba(34, 197, 94, 0.28);
+      color: #ffffff;
+    }
+
+    /* Main Grid */
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
+    }
+
+    .card-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-secondary);
+      font-weight: 600;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Goal Hero Card */
+    .goal-hero {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .goal-image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 235px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      background: #090c10;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .goal-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .goal-image-wrapper:hover img {
+      transform: scale(1.03);
+    }
+
+    .goal-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(9, 11, 14, 0.95) 8%, rgba(9, 11, 14, 0.12) 55%, transparent);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 16px;
+    }
+
+    .goal-badge {
+      align-self: flex-start;
+      background: rgba(34, 197, 94, 0.18);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      backdrop-filter: blur(6px);
+    }
+
+    .goal-name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .goal-name-row h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .edit-goal-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.84);
+      backdrop-filter: blur(8px);
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .edit-goal-btn:hover {
+      background: var(--accent-green-dark);
+      border-color: var(--accent-green);
+    }
+
+    /* Metrics Strip */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .metrics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-box {
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .metric-value.green { color: var(--accent-green); }
+    .metric-value.blue { color: var(--accent-blue); }
+
+    /* Progress Bar */
+    .linear-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .linear-progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    .linear-progress-header strong {
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: #0b0e13;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-green-dark), var(--accent-green), #4ade80);
+      box-shadow: 0 0 16px var(--accent-green-glow);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Ring Chart & Controls Card */
+    .ring-section {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .ring-container {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      margin: 4px auto;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring-svg {
+      transform: rotate(-90deg);
+      width: 196px;
+      height: 196px;
+    }
+
+    .ring-bg {
+      fill: none;
+      stroke: #1e2631;
+      stroke-width: 14;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: url(#ringGradient);
+      stroke-width: 14;
+      stroke-linecap: round;
+      stroke-dasharray: 534.07;
+      stroke-dashoffset: 534.07;
+      transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ring-center {
+      position: absolute;
+      text-align: center;
+    }
+
+    .ring-percent {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .ring-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    /* Transaction Form */
+    .tx-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-card-elevated);
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 480px) {
+      .input-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    input[type="number"],
+    input[type="text"],
+    input[type="url"],
+    select {
+      width: 100%;
+      background: #0d1117;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+      padding: 11px 13px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent-green);
+    }
+
+    .quick-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: #0d1117;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+    }
+
+    .pill:hover {
+      border-color: var(--accent-green);
+      color: var(--text-primary);
+    }
+
+    .action-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-add {
+      background: linear-gradient(135deg, var(--accent-green), var(--accent-green-dark));
+      color: #042f14;
+      font-weight: 700;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      box-shadow: 0 6px 18px var(--accent-green-glow);
+    }
+
+    .btn-add:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-sub {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      font-weight: 700;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+    }
+
+    .btn-sub:hover {
+      background: rgba(239, 68, 68, 0.24);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* Bottom Grid: Chart + History */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chart-box {
+      position: relative;
+      width: 100%;
+      height: 250px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .stats-footer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+    }
+
+    .stats-footer span {
+      display: block;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .stats-footer strong {
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    /* History List */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .history-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .history-list::-webkit-scrollbar-thumb {
+      background: #27303f;
+      border-radius: 999px;
+    }
+
+    .tx-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+    }
+
+    .tx-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .tx-note {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .tx-date {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .tx-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tx-amount {
+      font-weight: 700;
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tx-amount.plus { color: var(--accent-green); }
+    .tx-amount.minus { color: var(--accent-red); }
+
+    .tx-del {
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .tx-del:hover {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--accent-red);
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      padding: 36px 12px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.active {
+      display: grid;
+    }
+
+    .modal {
+      background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 450px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .modal-help {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .modal-help code {
+      background: #0b0e13;
+      color: #86efac;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 0.8rem;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-group label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--bg-card-elevated);
+      border: 1px solid var(--accent-green);
+      color: var(--text-primary);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">X</div>
+        <div>
+          <h1>Meta Vault</h1>
+          <p>Control matemático de ahorro para tu próximo objetivo</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-install" id="btnAppGuide">📲 Modo App</button>
+        <button class="btn-ghost" id="btnExport">Exportar respaldo</button>
+        <button class="btn-ghost" id="btnImportTrigger">Importar JSON</button>
+        <input type="file" id="importFile" accept=".json" hidden />
+        <button class="btn-ghost" id="btnReset">Reiniciar</button>
+      </div>
+    </header>
+
+    <div class="dashboard-grid">
+      <!-- Left: Goal Visual & Metrics -->
+      <section class="card goal-hero">
+        <div class="goal-image-wrapper">
+          <img id="goalImage" alt="Portada de consola con aura verde y etiqueta NEXT-GEN EDITION" />
+          <button class="edit-goal-btn" id="btnOpenModal">✎ Configurar meta y foto</button>
+          <div class="goal-overlay">
+            <span class="goal-badge" id="statusBadge">En progreso</span>
+            <div class="goal-name-row">
+              <h2 id="goalTitle">Xbox Series S</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box">
+            <div class="metric-label">Ahorro actual</div>
+            <div class="metric-value green" id="valSaved">$0.00</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Meta fijada</div>
+            <div class="metric-value" id="valTarget">$350.00</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Falta por reunir</div>
+            <div class="metric-value blue" id="valRemaining">$350.00</div>
+          </div>
+        </div>
+
+        <div class="linear-progress-wrap">
+          <div class="linear-progress-header">
+            <span>Progreso total hacia el 100%</span>
+            <strong id="linearPercentText">0.00% completado</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="linearProgressFill"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Ring Chart & Deposit/Withdraw -->
+      <section class="card ring-section">
+        <div class="card-title">
+          <span>Porcentaje completado</span>
+          <span id="ratioLabel">0 / 350 USD</span>
+        </div>
+
+        <div class="ring-container">
+          <svg class="ring-svg" viewBox="0 0 196 196">
+            <defs>
+              <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#107c10" />
+                <stop offset="55%" stop-color="#22c55e" />
+                <stop offset="100%" stop-color="#4ade80" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-bg" cx="98" cy="98" r="85" />
+            <circle class="ring-progress" id="ringCircle" cx="98" cy="98" r="85" />
+          </svg>
+          <div class="ring-center">
+            <div class="ring-percent" id="ringPercent">0.0%</div>
+            <div class="ring-sub" id="ringSub">de la meta</div>
+          </div>
+        </div>
+
+        <div class="tx-form">
+          <div class="input-row">
+            <input type="number" id="txAmount" placeholder="Monto (ej. 25)" min="0.01" step="0.01" />
+            <input type="text" id="txNote" placeholder="Motivo (ej. Venta chasis)" maxlength="40" />
+          </div>
+
+          <div class="quick-pills" id="quickPills"></div>
+
+          <div class="action-buttons">
+            <button type="button" class="btn-add" id="btnDeposit">+ Incrementar ahorro</button>
+            <button type="button" class="btn-sub" id="btnWithdraw">− Retirar dinero</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Bottom Grid: Chart + History -->
+    <div class="bottom-grid">
+      <section class="card">
+        <div class="card-title">
+          <span>Curva de evolución del ahorro</span>
+          <span id="chartPeakLabel">Máximo: $0.00</span>
+        </div>
+        <div class="chart-box">
+          <canvas id="evolutionCanvas"></canvas>
+        </div>
+        <div class="stats-footer">
+          <div>
+            <span>Total ingresado</span>
+            <strong id="statTotalIn" style="color: var(--accent-green);">$0.00</strong>
+          </div>
+          <div>
+            <span>Total retirado</span>
+            <strong id="statTotalOut" style="color: var(--accent-red);">$0.00</strong>
+          </div>
+          <div>
+            <span>Promedio por aporte</span>
+            <strong id="statAvgDeposit">$0.00</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>Historial de movimientos</span>
+          <span id="txCount">0 registros</span>
+        </div>
+        <div class="history-list" id="historyList">
+          <div class="empty-state">Aún no hay movimientos registrados. Agrega tu primer aporte arriba.</div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Modal: Configure Goal -->
+  <div class="modal-backdrop" id="goalModal">
+    <div class="modal">
+      <h3>Configurar meta de ahorro</h3>
+
+      <div class="field-group">
+        <label for="inputGoalTitle">Nombre del objetivo</label>
+        <input type="text" id="inputGoalTitle" placeholder="Ej. Xbox Series S 512GB" maxlength="45" />
+      </div>
+
+      <div class="input-row">
+        <div class="field-group">
+          <label for="inputGoalTarget">Monto meta</label>
+          <input type="number" id="inputGoalTarget" min="1" step="0.01" placeholder="350" />
+        </div>
+        <div class="field-group">
+          <label for="inputCurrency">Moneda</label>
+          <select id="inputCurrency">
+            <option value="USD">USD ($)</option>
+            <option value="CUP">CUP (Moneda Nacional)</option>
+            <option value="USDT">USDT</option>
+            <option value="EUR">EUR (€)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="inputImageFile">Subir foto desde tu dispositivo</label>
+        <input type="file" id="inputImageFile" accept="image/*" />
+      </div>
+
+      <div class="field-group">
+        <label for="inputImageUrl">O pegar enlace (URL) de imagen</label>
+        <input type="url" id="inputImageUrl" placeholder="https://..." />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="btnCloseModal">Cancelar</button>
+        <button type="button" class="btn-add" id="btnSaveGoal" style="padding: 10px 18px;">Guardar cambios</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: App Launch Guide -->
+  <div class="modal-backdrop" id="appGuideModal">
+    <div class="modal">
+      <h3>Cómo lanzarla como App en tu S21 Ultra</h3>
+      <div class="modal-help">
+        <p><strong>1. Acceso directo limpio (sin barra del navegador):</strong> Abre este archivo en <code>Chrome</code> o <code>Samsung Internet</code>, toca el menú <code>⋮</code> y selecciona <strong>Agregar a pantalla de inicio</strong> / <strong>Instalar aplicación</strong>.</p>
+        <p><strong>2. Si el archivo local (<code>file://</code>) no muestra "Instalar":</strong> Súbelo a un hosting gratuito con HTTPS (como GitHub Pages) o ábrelo mediante un servidor local; así el manifiesto integrado activa el modo <code>standalone</code> a pantalla completa con el ícono verde estilo Xbox.</p>
+        <p><strong>3. Mantén tus datos sincronizados:</strong> Usa <strong>Exportar respaldo</strong> antes de cambiar de navegador o ruta para importar tu <code>.json</code> sin perder registros.</p>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-add" id="btnCloseAppGuide" style="padding: 10px 18px;">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "meta_vault_xbox_v4";
+
+    // Portada con la consola y el aura verde, con NEXT-GEN EDITION movido a la derecha para no recortarse en móvil
+    const DEFAULT_IMAGE = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="55%" stop-color="#062814"/>
+            <stop offset="100%" stop-color="#090b0e"/>
+          </linearGradient>
+          <radialGradient id="glow" cx="50%" cy="38%" r="44%">
+            <stop offset="0%" stop-color="#22c55e" stop-opacity="0.34"/>
+            <stop offset="100%" stop-color="#22c55e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="800" height="440" fill="url(#bg)"/>
+        <circle cx="400" cy="165" r="195" fill="url(#glow)"/>
+        <text x="150" y="55" text-anchor="start" fill="#86efac" opacity="0.9" font-family="Arial, sans-serif" font-size="16" font-weight="bold" letter-spacing="2">NEXT-GEN EDITION</text>
+        <rect x="255" y="102" width="290" height="110" rx="16" fill="#f8fafc" opacity="0.96"/>
+        <circle cx="315" cy="157" r="34" fill="#0f172a"/>
+        <circle cx="515" cy="127" r="7" fill="#0f172a"/>
+      </svg>
+    `);
+
+    // Ícono cuadrado en SVG con emblema esférico verde estilo Xbox para manifest / apple-touch-icon
+    const APP_ICON_SVG = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+        <defs>
+          <linearGradient id="bgApp" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#090c10"/>
+            <stop offset="100%" stop-color="#071f12"/>
+          </linearGradient>
+          <linearGradient id="sphereApp" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#4ade80"/>
+            <stop offset="55%" stop-color="#16a34a"/>
+            <stop offset="100%" stop-color="#0a4a17"/>
+          </linearGradient>
+        </defs>
+        <rect width="512" height="512" rx="112" fill="url(#bgApp)"/>
+        <circle cx="256" cy="256" r="142" fill="url(#sphereApp)"/>
+        <path d="M164 164 C216 210, 242 238, 256 256 C270 238, 296 210, 348 164" fill="none" stroke="#05240e" stroke-width="24" stroke-linecap="round"/>
+        <path d="M156 348 C202 290, 232 268, 256 256 C280 268, 310 290, 356 348" fill="none" stroke="#05240e" stroke-width="24" stroke-linecap="round"/>
+      </svg>
+    `);
+
+    function setupAppManifest() {
+      const appleTouch = document.getElementById("appleTouchIcon");
+      if (appleTouch) appleTouch.href = APP_ICON_SVG;
+
+      const manifestLink = document.getElementById("dynamicManifest");
+      if (!manifestLink || typeof Blob === "undefined" || !URL.createObjectURL) return;
+
+      const manifestObj = {
+        name: "Meta Vault — Ahorro",
+        short_name: "Meta Vault",
+        description: "Control matemático de ahorro con gráficas y seguimiento de meta.",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#090b0e",
+        theme_color: "#090b0e",
+        orientation: "portrait-primary",
+        icons: [
+          {
+            src: APP_ICON_SVG,
+            sizes: "192x192 512x512",
+            type: "image/svg+xml",
+            purpose: "any maskable"
+          }
+        ]
+      };
+
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+      manifestLink.href = URL.createObjectURL(blob);
+    }
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw =
+          localStorage.getItem(STORAGE_KEY) ||
+          localStorage.getItem("meta_vault_xbox_v3") ||
+          localStorage.getItem("meta_vault_xbox_v2") ||
+          localStorage.getItem("meta_vault_xbox_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (
+            !parsed.image ||
+            parsed.image.includes("OBJETIVO%3A%20CONSOLA%20NEXT-GEN") ||
+            parsed.image.includes("darkCover")
+          ) {
+            parsed.image = DEFAULT_IMAGE;
+          }
+          return parsed;
+        }
+      } catch (e) {
+        console.warn("Error leyendo almacenamiento local:", e);
+      }
+      return {
+        title: "Xbox Series S",
+        target: 350,
+        currency: "USD",
+        image: DEFAULT_IMAGE,
+        transactions: []
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast("Aviso: La imagen es muy pesada para guardarse en caché local.");
+      }
+    }
+
+    // Elementos del DOM
+    const elGoalImage = document.getElementById("goalImage");
+    const elGoalTitle = document.getElementById("goalTitle");
+    const elStatusBadge = document.getElementById("statusBadge");
+    const elValSaved = document.getElementById("valSaved");
+    const elValTarget = document.getElementById("valTarget");
+    const elValRemaining = document.getElementById("valRemaining");
+    const elLinearPercentText = document.getElementById("linearPercentText");
+    const elLinearProgressFill = document.getElementById("linearProgressFill");
+    const elRatioLabel = document.getElementById("ratioLabel");
+    const elRingCircle = document.getElementById("ringCircle");
+    const elRingPercent = document.getElementById("ringPercent");
+    const elRingSub = document.getElementById("ringSub");
+    const elHistoryList = document.getElementById("historyList");
+    const elTxCount = document.getElementById("txCount");
+    const elStatTotalIn = document.getElementById("statTotalIn");
+    const elStatTotalOut = document.getElementById("statTotalOut");
+    const elStatAvgDeposit = document.getElementById("statAvgDeposit");
+    const elChartPeakLabel = document.getElementById("chartPeakLabel");
+    const elQuickPills = document.getElementById("quickPills");
+    const canvas = document.getElementById("evolutionCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function formatMoney(amount) {
+      if (state.currency === "CUP") {
+        return `${Number(amount).toLocaleString("en-US", {
+          minimumFractionDigits: 0,
+          maximumFractionDigits: 2
+        })} CUP`;
+      }
+      const symbol = state.currency === "EUR" ? "€" : "$";
+      const suffix = state.currency === "USDT" ? " USDT" : "";
+      return `${symbol}${Number(amount).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })}${suffix}`;
+    }
+
+    function formatCompactAxis(val) {
+      if (state.currency === "CUP") {
+        if (val >= 1000) return `${(val / 1000).toFixed(val % 1000 === 0 ? 0 : 1)}k`;
+        return `${Math.round(val)}`;
+      }
+      const sym = state.currency === "EUR" ? "€" : "$";
+      return `${sym}${Math.round(val)}`;
+    }
+
+    function renderQuickPills() {
+      const amounts = state.currency === "CUP"
+        ? [500, 1000, 2000, 5000, 10000]
+        : [5, 10, 20, 50, 100];
+
+      elQuickPills.innerHTML = amounts
+        .map(v => `<button type="button" class="pill" data-quick="${v}">+${v.toLocaleString("en-US")}</button>`)
+        .join("");
+
+      elQuickPills.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const input = document.getElementById("txAmount");
+          const currentVal = parseFloat(input.value) || 0;
+          input.value = (currentVal + parseFloat(btn.dataset.quick)).toFixed(2).replace(/\.00$/, "");
+        });
+      });
+
+      const txAmountInput = document.getElementById("txAmount");
+      txAmountInput.placeholder = state.currency === "CUP" ? "Monto (ej. 2500)" : "Monto (ej. 25)";
+    }
+
+    function computeMetrics() {
+      let current = 0;
+      let totalIn = 0;
+      let totalOut = 0;
+      let depositCount = 0;
+      const curve = [{ label: "Inicio", balance: 0 }];
+
+      const chronological = [...state.transactions].sort((a, b) => a.timestamp - b.timestamp);
+
+      chronological.forEach((tx, idx) => {
+        if (tx.type === "in") {
+          current += tx.amount;
+          totalIn += tx.amount;
+          depositCount++;
+        } else {
+          current = Math.max(0, current - tx.amount);
+          totalOut += tx.amount;
+        }
+        curve.push({
+          label: `#${idx + 1}`,
+          balance: Number(current.toFixed(2)),
+          type: tx.type
+        });
+      });
+
+      const target = Math.max(0.01, Number(state.target));
+      const rawPercent = (current / target) * 100;
+      const clampedPercent = Math.min(100, Math.max(0, rawPercent));
+      const remaining = Math.max(0, target - current);
+      const avgDeposit = depositCount > 0 ? totalIn / depositCount : 0;
+
+      return {
+        current,
+        target,
+        rawPercent,
+        clampedPercent,
+        remaining,
+        totalIn,
+        totalOut,
+        avgDeposit,
+        curve
+      };
+    }
+
+    function render() {
+      const m = computeMetrics();
+      renderQuickPills();
+
+      elGoalImage.src = state.image || DEFAULT_IMAGE;
+      elGoalTitle.textContent = state.title;
+      elValSaved.textContent = formatMoney(m.current);
+      elValTarget.textContent = formatMoney(m.target);
+      elValRemaining.textContent = formatMoney(m.remaining);
+
+      const curFormatted = state.currency === "CUP" ? m.current.toLocaleString("en-US") : m.current.toFixed(2);
+      const tarFormatted = state.currency === "CUP" ? m.target.toLocaleString("en-US") : m.target.toFixed(2);
+      elRatioLabel.textContent = `${curFormatted} / ${tarFormatted} ${state.currency}`;
+
+      const pctFormatted = `${m.rawPercent.toFixed(2)}%`;
+      elLinearPercentText.textContent = `${pctFormatted} completado`;
+      elLinearProgressFill.style.width = `${m.clampedPercent}%`;
+
+      elRingPercent.textContent = `${m.rawPercent.toFixed(1)}%`;
+      const circumference = 2 * Math.PI * 85;
+      const offset = circumference - (m.clampedPercent / 100) * circumference;
+      elRingCircle.style.strokeDashoffset = offset;
+
+      if (m.rawPercent >= 100) {
+        elStatusBadge.textContent = "¡Meta alcanzada al 100%!";
+        elRingSub.textContent = "¡Objetivo listo!";
+      } else if (m.rawPercent >= 75) {
+        elStatusBadge.textContent = "Recta final";
+        elRingSub.textContent = "de la meta";
+      } else if (m.rawPercent > 0) {
+        elStatusBadge.textContent = "Ahorrando activo";
+        elRingSub.textContent = "de la meta";
+      } else {
+        elStatusBadge.textContent = "Listo para empezar";
+        elRingSub.textContent = "de la meta";
+      }
+
+      elStatTotalIn.textContent = formatMoney(m.totalIn);
+      elStatTotalOut.textContent = formatMoney(m.totalOut);
+      elStatAvgDeposit.textContent = formatMoney(m.avgDeposit);
+
+      const sortedDesc = [...state.transactions].sort((a, b) => b.timestamp - a.timestamp);
+      elTxCount.textContent = `${sortedDesc.length} ${sortedDesc.length === 1 ? "registro" : "registros"}`;
+
+      if (sortedDesc.length === 0) {
+        elHistoryList.innerHTML = `<div class="empty-state">Aún no hay movimientos registrados. Agrega tu primer aporte arriba.</div>`;
+      } else {
+        elHistoryList.innerHTML = sortedDesc.map(tx => {
+          const isPlus = tx.type === "in";
+          const dateStr = new Date(tx.timestamp).toLocaleDateString("es-ES", {
+            day: "2-digit",
+            month: "short",
+            hour: "2-digit",
+            minute: "2-digit"
+          });
+          return `
+            <div class="tx-item">
+              <div class="tx-info">
+                <span class="tx-note">${escapeHtml(tx.note)}</span>
+                <span class="tx-date">${dateStr}</span>
+              </div>
+              <div class="tx-right">
+                <span class="tx-amount ${isPlus ? "plus" : "minus"}">
+                  ${isPlus ? "+" : "−"}${formatMoney(tx.amount)}
+                </span>
+                <button class="tx-del" title="Eliminar registro" onclick="deleteTransaction('${tx.id}')">✕</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      drawEvolutionChart(m.curve, m.target);
+    }
+
+    function drawEvolutionChart(curve, target) {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width * dpr;
+      canvas.height = rect.height * dpr;
+      ctx.scale(dpr, dpr);
+
+      const width = rect.width;
+      const height = rect.height;
+      ctx.clearRect(0, 0, width, height);
+
+      const padLeft = 56;
+      const padRight = 18;
+      const padTop = 20;
+      const padBottom = 28;
+      const plotW = width - padLeft - padRight;
+      const plotH = height - padTop - padBottom;
+
+      const maxBalance = Math.max(...curve.map(p => p.balance), 0);
+      elChartPeakLabel.textContent = `Máximo: ${formatMoney(maxBalance)}`;
+      const yMax = Math.max(target, maxBalance * 1.1, 10);
+
+      ctx.strokeStyle = "rgba(255, 255, 255, 0.06)";
+      ctx.lineWidth = 1;
+      ctx.font = "11px -apple-system, sans-serif";
+      ctx.fillStyle = "#64748b";
+      ctx.textAlign = "right";
+
+      const steps = 4;
+      for (let i = 0; i <= steps; i++) {
+        const val = (yMax / steps) * i;
+        const y = padTop + plotH - (val / yMax) * plotH;
+        ctx.beginPath();
+        ctx.moveTo(padLeft, y);
+        ctx.lineTo(padLeft + plotW, y);
+        ctx.stroke();
+        ctx.fillText(formatCompactAxis(val), padLeft - 8, y + 4);
+      }
+
+      const targetY = padTop + plotH - (target / yMax) * plotH;
+      ctx.save();
+      ctx.setLineDash([5, 5]);
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.65)";
+      ctx.lineWidth = 1.3;
+      ctx.beginPath();
+      ctx.moveTo(padLeft, targetY);
+      ctx.lineTo(padLeft + plotW, targetY);
+      ctx.stroke();
+      ctx.fillStyle = "#38bdf8";
+      ctx.textAlign = "left";
+      ctx.fillText("Meta 100%", padLeft + 6, Math.max(padTop + 10, targetY - 6));
+      ctx.restore();
+
+      if (curve.length < 2) {
+        ctx.fillStyle = "#64748b";
+        ctx.textAlign = "center";
+        ctx.font = "13px -apple-system, sans-serif";
+        ctx.fillText("Agrega movimientos para visualizar la curva de progreso", padLeft + plotW / 2, padTop + plotH / 2);
+        return;
+      }
+
+      const points = curve.map((pt, i) => {
+        const x = padLeft + (i / (curve.length - 1)) * plotW;
+        const y = padTop + plotH - (pt.balance / yMax) * plotH;
+        return { x, y, ...pt };
+      });
+
+      const areaGrad = ctx.createLinearGradient(0, padTop, 0, padTop + plotH);
+      areaGrad.addColorStop(0, "rgba(34, 197, 94, 0.32)");
+      areaGrad.addColorStop(1, "rgba(34, 197, 94, 0.0)");
+
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, padTop + plotH);
+      points.forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.lineTo(points[points.length - 1].x, padTop + plotH);
+      ctx.closePath();
+      ctx.fillStyle = areaGrad;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(points[0].x, points[0].y);
+      points.forEach(p => ctx.lineTo(p.x, p.y));
+      ctx.strokeStyle = "#22c55e";
+      ctx.lineWidth = 2.6;
+      ctx.lineJoin = "round";
+      ctx.stroke();
+
+      points.forEach((p, idx) => {
+        if (idx === 0) return;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        ctx.fillStyle = p.type === "out" ? "#ef4444" : "#22c55e";
+        ctx.fill();
+        ctx.strokeStyle = "#090b0e";
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+    }
+
+    function addTransaction(type) {
+      const amountInput = document.getElementById("txAmount");
+      const noteInput = document.getElementById("txNote");
+      const amount = parseFloat(amountInput.value);
+
+      if (isNaN(amount) || amount <= 0) {
+        showToast("Escribe un monto válido mayor a 0.");
+        amountInput.focus();
+        return;
+      }
+
+      const currentBalance = computeMetrics().current;
+      if (type === "out" && amount > currentBalance) {
+        showToast("No puedes retirar más dinero del que tienes ahorrado.");
+        return;
+      }
+
+      const defaultNote = type === "in" ? "Aporte al ahorro" : "Retiro de fondo";
+      const note = noteInput.value.trim() || defaultNote;
+
+      state.transactions.push({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        type,
+        amount: Number(amount.toFixed(2)),
+        note,
+        timestamp: Date.now()
+      });
+
+      amountInput.value = "";
+      noteInput.value = "";
+      saveState();
+      render();
+      showToast(type === "in" ? `+${formatMoney(amount)} añadidos a tu meta` : `−${formatMoney(amount)} retirados`);
+    }
+
+    window.deleteTransaction = function(id) {
+      state.transactions = state.transactions.filter(tx => tx.id !== id);
+      saveState();
+      render();
+      showToast("Movimiento eliminado.");
+    };
+
+    document.getElementById("btnDeposit").addEventListener("click", () => addTransaction("in"));
+    document.getElementById("btnWithdraw").addEventListener("click", () => addTransaction("out"));
+
+    const modal = document.getElementById("goalModal");
+    const inputTitle = document.getElementById("inputGoalTitle");
+    const inputTarget = document.getElementById("inputGoalTarget");
+    const inputCurrency = document.getElementById("inputCurrency");
+    const inputImageFile = document.getElementById("inputImageFile");
+    const inputImageUrl = document.getElementById("inputImageUrl");
+
+    document.getElementById("btnOpenModal").addEventListener("click", () => {
+      inputTitle.value = state.title;
+      inputTarget.value = state.target;
+      inputCurrency.value = state.currency;
+      inputImageUrl.value = state.image.startsWith("http") ? state.image : "";
+      inputImageFile.value = "";
+      modal.classList.add("active");
+    });
+
+    document.getElementById("btnCloseModal").addEventListener("click", () => {
+      modal.classList.remove("active");
+    });
+
+    const appGuideModal = document.getElementById("appGuideModal");
+    document.getElementById("btnAppGuide").addEventListener("click", () => {
+      appGuideModal.classList.add("active");
+    });
+    document.getElementById("btnCloseAppGuide").addEventListener("click", () => {
+      appGuideModal.classList.remove("active");
+    });
+
+    document.getElementById("btnSaveGoal").addEventListener("click", () => {
+      const newTitle = inputTitle.value.trim();
+      const newTarget = parseFloat(inputTarget.value);
+
+      if (!newTitle) {
+        showToast("Escribe un nombre para la meta.");
+        return;
+      }
+      if (isNaN(newTarget) || newTarget <= 0) {
+        showToast("El monto meta debe ser mayor a 0.");
+        return;
+      }
+
+      state.title = newTitle;
+      state.target = Number(newTarget.toFixed(2));
+      state.currency = inputCurrency.value;
+
+      const file = inputImageFile.files[0];
+      const url = inputImageUrl.value.trim();
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          const img = new Image();
+          img.onload = function() {
+            const offCanvas = document.createElement("canvas");
+            const maxW = 900;
+            const scale = Math.min(1, maxW / img.width);
+            offCanvas.width = img.width * scale;
+            offCanvas.height = img.height * scale;
+            const oCtx = offCanvas.getContext("2d");
+            oCtx.drawImage(img, 0, 0, offCanvas.width, offCanvas.height);
+            state.image = offCanvas.toDataURL("image/jpeg", 0.82);
+            finishSave();
+          };
+          img.src = evt.target.result;
+        };
+        reader.readAsDataURL(file);
+      } else {
+        if (url) state.image = url;
+        finishSave();
+      }
+
+      function finishSave() {
+        saveState();
+        render();
+        modal.classList.remove("active");
+        showToast("Meta actualizada correctamente.");
+      }
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `respaldo-meta-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      showToast("Respaldo JSON descargado.");
+    });
+
+    document.getElementById("btnImportTrigger").addEventListener("click", () => {
+      document.getElementById("importFile").click();
+    });
+
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (evt) => {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          if (imported && typeof imported.target === "number" && Array.isArray(imported.transactions)) {
+            state = imported;
+            saveState();
+            render();
+            showToast("Datos restaurados con éxito.");
+          } else {
+            showToast("El archivo JSON no tiene un formato válido.");
+          }
+        } catch {
+          showToast("Error al leer el archivo JSON.");
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      if (confirm("¿Seguro que deseas borrar todo el historial de ahorro y empezar desde cero?")) {
+        state.transactions = [];
+        saveState();
+        render();
+        showToast("Historial reiniciado.");
+      }
+    });
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[m]));
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    setupAppManifest();
+    window.addEventListener("resize", render);
+    render();
+
+    if ('ServiceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('SW registrado OK', reg.scope))
+        .catch(err => console.error('SW Error:', err));
+      });
+    }
+  </script>
+</body>
+</html>
